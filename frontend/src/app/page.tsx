@@ -106,7 +106,7 @@ export default function Home() {
 
           <div className="hidden items-center gap-4 sm:flex">
             <a
-              href="#join"
+              href="/login"
               className="text-sm font-semibold text-[#174b39] transition hover:text-[#b18a48]"
             >
               Log in
@@ -452,7 +452,7 @@ export default function Home() {
               Join the AMANAH community and help goodness travel further.
             </p>
             <a
-              href="mailto:hello@amanah.example"
+              href="/register"
               className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#174b39] px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-emerald-950/15 transition hover:-translate-y-1 hover:bg-[#205b43]"
             >
               Get involved <ArrowUpRight size={18} />
