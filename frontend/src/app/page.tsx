@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,24 +20,28 @@ const categories = [
   {
     icon: GraduationCap,
     title: "Education",
+    href: "/categories/education",
     description: "Learn, teach and share knowledge with others.",
     color: "bg-blue-50 text-blue-700",
   },
   {
     icon: BriefcaseBusiness,
     title: "Career & Skills",
+    href: "/categories/career",
     description: "Share professional skills and discover opportunities.",
     color: "bg-amber-50 text-amber-700",
   },
   {
     icon: HandHeart,
     title: "Community Support",
+    href: "/categories/community",
     description: "Support people facing everyday challenges.",
     color: "bg-rose-50 text-rose-700",
   },
   {
     icon: BookOpen,
     title: "Knowledge",
+    href: "/categories/knowledge",
     description: "Exchange useful knowledge and learning resources.",
     color: "bg-violet-50 text-violet-700",
   },
@@ -316,10 +321,12 @@ export default function Home() {
             {categories.map((category) => {
               const Icon = category.icon;
               return (
-                <article
+                <Link
+                  href={category.href}
                   key={category.title}
-                  className="group rounded-3xl border border-[#e6ece4] bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-[#c8d9c9] hover:shadow-xl hover:shadow-emerald-950/5"
+                  className="group block"
                 >
+                  <article className="rounded-3xl border border-[#e6ece4] bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-[#c8d9c9] hover:shadow-xl hover:shadow-emerald-950/5">
                   <div
                     className={`flex h-14 w-14 items-center justify-center rounded-2xl ${category.color}`}
                   >
@@ -334,7 +341,8 @@ export default function Home() {
                   <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#43805b] transition group-hover:gap-3">
                     Explore <ArrowRight size={16} />
                   </div>
-                </article>
+                  </article>
+                </Link>
               );
             })}
           </div>
