@@ -1,5 +1,7 @@
 from rest_framework import generics
 from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.throttling import ScopedRateThrottle
+from rest_framework.authtoken.views import ObtainAuthToken
 from django.db import models
 from .serializers import RegisterSerializer, ProfileSerializer
 
@@ -7,6 +9,13 @@ from .serializers import RegisterSerializer, ProfileSerializer
 class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'register'
+
+
+class LoginView(ObtainAuthToken):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'login'
 
 
 class MyProfileView(generics.RetrieveUpdateAPIView):

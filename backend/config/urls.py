@@ -7,4 +7,5 @@ urlpatterns = [
     path('api/health/', health_check, name='health-check'),
     path('api/accounts/', include('accounts.urls')),
     path('api/community/', include('community.urls')),
+    path('api/assistance/', include('assistance.urls')),
 ]

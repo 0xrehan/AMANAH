@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from 'react';
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '');
+
 export default function ApiTestPage() {
   const [message, setMessage] = useState('Connecting to AMANAH...');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/health/')
+    fetch(`${API_URL}/api/health/`)
       .then((response) => {
         if (!response.ok) {
           throw new Error('Backend returned an error');
@@ -43,7 +45,7 @@ export default function ApiTestPage() {
         </div>
 
         <p className="mt-5 text-sm text-gray-500">
-          Django API: localhost:8000
+          Django API: {API_URL || 'Not configured'}
         </p>
       </div>
     </main>
