@@ -9,6 +9,7 @@ import {
   MessageSquare,
   UserRound,
   UserPlus,
+  HandHeart,
   LogOut,
   Menu,
   X,
@@ -19,6 +20,7 @@ const links = [
   { label: 'Explore', href: '/explore', icon: Users },
   { label: 'My Connections', href: '/connections', icon: UserPlus },
   { label: 'Community', href: '/feed', icon: MessageSquare },
+  { label: 'Assistance', href: '/assistance', icon: HandHeart },
   { label: 'My Profile', href: '/dashboard#profile', icon: UserRound },
 ];
 
